@@ -1,6 +1,12 @@
 @import "tailwindcss";
 
 @layer base {
+  @media (min-width: 1024px) {
+    html {
+      font-size: 20px;
+    }
+  }
+
   body {
     background-color: #090d16;
     color: #e2e8f0;
