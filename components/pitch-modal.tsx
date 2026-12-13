@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   X,
   ArrowRight,
@@ -70,6 +70,7 @@ export function PitchModal({
 }) {
   const [started, setStarted] = useState(false);
   const [step, setStep] = useState(0);
+  const touchRef = useRef({ x: 0, y: 0, last: 0 });
 
   useEffect(() => {
     if (!open) return;
@@ -88,6 +89,41 @@ export function PitchModal({
     onJumpToTab(slide.targetTab);
     onClose();
   };
+
+  /**
+   * Tap-хелпер для iOS 12 Safari (iPhone 6).
+   *
+   * На iOS 12 внутри `position: fixed` + `overflow-y: auto` обычный `click`
+   * по <button> часто «съедается» как скролл. Поэтому:
+   * - на touchend с малым смещением (< 10px) вызываем fn() вручную;
+   * - preventDefault() на touchend гасит синтетический click,
+   *   чтобы не было двойного срабатывания;
+   * - если всё-таки click «протёк» — блокируем его через метку времени
+   *   (страховка на редких сборках WebKit, где preventDefault не работает);
+   * - на десктопе touchend не срабатывает вовсе — работает обычный onClick.
+   *
+   * Если touchend был скроллом (dx/dy >= 10), мы всё равно ставим метку
+   * времени, чтобы «протёкший» после скролла click не сработал.
+   */
+  const tap = (fn: () => void) => ({
+    onClick: () => {
+      if (Date.now() - touchRef.current.last < 400) return;
+      fn();
+    },
+    onTouchStart: (e: React.TouchEvent<HTMLButtonElement>) => {
+      touchRef.current.x = e.touches[0].clientX;
+      touchRef.current.y = e.touches[0].clientY;
+    },
+    onTouchEnd: (e: React.TouchEvent<HTMLButtonElement>) => {
+      const dx = Math.abs(e.changedTouches[0].clientX - touchRef.current.x);
+      const dy = Math.abs(e.changedTouches[0].clientY - touchRef.current.y);
+      touchRef.current.last = Date.now();
+      if (dx < 10 && dy < 10) {
+        e.preventDefault();
+        fn();
+      }
+    },
+  });
 
   return (
     <div
@@ -112,11 +148,13 @@ export function PitchModal({
       >
         <div className="flex items-center justify-between border-b border-slate-800 bg-slate-950 px-4 py-3">
           <span className="text-xs font-semibold text-slate-300">
-            {started ? `${slide.badge} (${step + 1}/${SLIDES.length})` : 'MP Sentinel • Обзор системы'}
+            {started
+              ? `${slide.badge} (${step + 1}/${SLIDES.length})`
+              : 'MP Sentinel • Обзор системы'}
           </span>
           <button
             type="button"
-            onClick={onClose}
+            {...tap(onClose)}
             className="rounded-lg p-1.5 text-slate-400 active:bg-slate-700 hover:bg-slate-800 hover:text-white"
           >
             <X className="h-5 w-5" />
@@ -129,16 +167,18 @@ export function PitchModal({
               Добро пожаловать в интерактивный стенд MP Sentinel
             </h2>
             <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
-              Прототип собран на реальных схемах WB Open API и Ozon Seller API под 4 ключевые задачи: защита маржи в акциях, Авто-РНП, анализ конкурентов и ИИ-стратегия масштабирования.
+              Прототип собран на реальных схемах WB Open API и Ozon Seller API
+              под 4 ключевые задачи: защита маржи в акциях, Авто-РНП, анализ
+              конкурентов и ИИ-стратегия масштабирования.
             </p>
 
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <button
                 type="button"
-                onClick={() => {
+                {...tap(() => {
                   setStep(0);
                   setStarted(true);
-                }}
+                })}
                 className="flex flex-col items-start gap-1.5 rounded-xl border border-emerald-500/50 bg-emerald-950/30 p-3.5 text-left active:bg-emerald-900/50 hover:bg-emerald-950/40"
               >
                 <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-300">
@@ -151,11 +191,12 @@ export function PitchModal({
 
               <button
                 type="button"
-                onClick={onClose}
+                {...tap(onClose)}
                 className="flex flex-col items-start gap-1.5 rounded-xl border border-slate-700 bg-slate-800/70 p-3.5 text-left active:bg-slate-700 hover:bg-slate-800"
               >
                 <div className="flex items-center gap-1.5 text-xs font-bold text-white">
-                  <Terminal className="h-4 w-4 text-sky-400" /> Сразу в меню стенда
+                  <Terminal className="h-4 w-4 text-sky-400" /> Сразу в меню
+                  стенда
                 </div>
                 <span className="text-xs text-slate-400">
                   Самостоятельно покликать все 4 вкладки и симуляторы
@@ -179,7 +220,9 @@ export function PitchModal({
                   <span className="text-slate-200">{slide.pain}</span>
                 </div>
                 <div className="rounded-lg border border-emerald-500/20 bg-emerald-950/15 px-3 py-2">
-                  <span className="font-semibold text-emerald-400">Решение: </span>
+                  <span className="font-semibold text-emerald-400">
+                    Решение:{' '}
+                  </span>
                   <span className="text-slate-200">{slide.solution}</span>
                 </div>
               </div>
@@ -190,7 +233,7 @@ export function PitchModal({
                 </span>
                 <button
                   type="button"
-                  onClick={handleTry}
+                  {...tap(handleTry)}
                   className="flex shrink-0 items-center gap-1.5 rounded-lg bg-emerald-500 px-3 py-2 text-xs font-bold text-slate-950 active:bg-emerald-300 hover:bg-emerald-400"
                 >
                   <Play className="h-3.5 w-3.5 fill-current" />
@@ -202,10 +245,13 @@ export function PitchModal({
             <div className="flex items-center justify-between border-t border-slate-800 bg-slate-950 px-4 py-2.5">
               <button
                 type="button"
-                onClick={() => (step === 0 ? setStarted(false) : setStep((s) => s - 1))}
+                {...tap(() =>
+                  step === 0 ? setStarted(false) : setStep((s) => s - 1)
+                )}
                 className="flex items-center gap-1 py-1 text-xs text-slate-400 hover:text-white"
               >
-                <ArrowLeft className="h-3.5 w-3.5" /> {step === 0 ? 'В начало' : 'Назад'}
+                <ArrowLeft className="h-3.5 w-3.5" />{' '}
+                {step === 0 ? 'В начало' : 'Назад'}
               </button>
 
               <div className="flex gap-1.5">
@@ -213,7 +259,7 @@ export function PitchModal({
                   <button
                     type="button"
                     key={i}
-                    onClick={() => setStep(i)}
+                    {...tap(() => setStep(i))}
                     className={`h-2 rounded-full transition-all ${
                       i === step ? 'w-5 bg-emerald-400' : 'w-2 bg-slate-700'
                     }`}
@@ -224,7 +270,7 @@ export function PitchModal({
               {step < SLIDES.length - 1 ? (
                 <button
                   type="button"
-                  onClick={() => setStep((s) => s + 1)}
+                  {...tap(() => setStep((s) => s + 1))}
                   className="flex items-center gap-1 rounded-md bg-slate-800 px-3 py-1.5 text-xs font-medium text-white active:bg-slate-600 hover:bg-slate-700"
                 >
                   Далее <ArrowRight className="h-3.5 w-3.5" />
@@ -232,7 +278,7 @@ export function PitchModal({
               ) : (
                 <button
                   type="button"
-                  onClick={onClose}
+                  {...tap(onClose)}
                   className="rounded-md bg-emerald-500/20 px-3 py-1.5 text-xs font-medium text-emerald-300"
                 >
                   Готово
