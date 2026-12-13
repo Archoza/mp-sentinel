@@ -100,14 +100,14 @@ export function PitchModal({
         zIndex: 99999,
         backgroundColor: 'rgba(0, 0, 0, 0.88)',
         display: 'flex',
-        alignItems: 'center',
+        alignItems: 'flex-start',
         justifyContent: 'center',
         padding: '12px',
         overflowY: 'auto',
       }}
     >
       <div
-        style={{ position: 'relative', zIndex: 100000 }}
+        style={{ position: 'relative', zIndex: 100000, margin: 'auto' }}
         className="w-full max-w-lg overflow-hidden rounded-xl border border-slate-700 bg-slate-900 shadow-2xl"
       >
         <div className="flex items-center justify-between border-b border-slate-800 bg-slate-950 px-4 py-3">
