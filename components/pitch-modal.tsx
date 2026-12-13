@@ -99,6 +99,7 @@ export function PitchModal({
         bottom: 0,
         zIndex: 99999,
         backgroundColor: 'rgba(0, 0, 0, 0.88)',
+        WebkitOverflowScrolling: 'touch',   
         display: 'flex',
         alignItems: 'flex-start',
         justifyContent: 'center',
