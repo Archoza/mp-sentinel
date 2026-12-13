@@ -34,7 +34,7 @@ export function TgToast({
             </div>
             <div>
               <div className="text-xs font-bold text-white">MP Sentinel Bot</div>
-              <div className="text-[10px] text-sky-400">Требуется действие</div>
+              <div className="text-xs text-sky-400">Требуется действие</div>
             </div>
           </div>
           <button
@@ -50,7 +50,7 @@ export function TgToast({
             <div className="font-bold text-rose-400">
               🔥 Внимание: Сбой цены в акции!
             </div>
-            <div className="mt-1.5 space-y-1 text-[11px]">
+            <div className="mt-1.5 space-y-1 text-xs">
               <div>
                 <span className="text-slate-400">Товар:</span> {data.skuName}
               </div>
@@ -69,14 +69,14 @@ export function TgToast({
           <div className="mt-2.5 grid grid-cols-2 gap-1.5">
             <button
               onClick={() => onAction(data.skuId, 'lock')}
-              className="flex items-center justify-center gap-1 rounded-lg bg-emerald-600 py-1.5 text-[11px] font-semibold text-white transition hover:bg-emerald-500"
+              className="flex items-center justify-center gap-1 rounded-lg bg-emerald-600 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-500"
             >
               <CheckCircle2 className="h-3.5 w-3.5" />
               Сделать {data.targetPrice} ₽
             </button>
             <button
               onClick={() => onAction(data.skuId, 'exit')}
-              className="flex items-center justify-center gap-1 rounded-lg bg-[#2b5278] py-1.5 text-[11px] font-semibold text-sky-100 transition hover:bg-amber-600 hover:text-white"
+              className="flex items-center justify-center gap-1 rounded-lg bg-[#2b5278] py-1.5 text-xs font-semibold text-sky-100 transition hover:bg-amber-600 hover:text-white"
             >
               <Ban className="h-3.5 w-3.5" />
               Сняться с акции

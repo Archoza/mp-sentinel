@@ -14,7 +14,7 @@ export function RnpModule({ rows }: { rows: RnpRow[] }) {
       <div className="flex flex-col gap-3 lg:col-span-2">
         <div className="overflow-x-auto rounded-xl border border-slate-800 bg-slate-900/60">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-slate-800 bg-slate-950/60 text-[10px] uppercase text-slate-400">
+            <thead className="border-b border-slate-800 bg-slate-950/60 text-xs uppercase text-slate-400">
               <tr>
                 <th className="px-3.5 py-2.5">Артикул / МП</th>
                 <th className="px-3 py-2.5 text-right">Показы</th>
@@ -42,12 +42,12 @@ export function RnpModule({ rows }: { rows: RnpRow[] }) {
                             isSelected ? 'rotate-90 text-sky-400' : 'text-slate-600'
                           }`}
                         />
-                        <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-semibold text-slate-300">
+                        <span className="rounded bg-slate-800 px-1.5 py-0.5 text-xs font-semibold text-slate-300">
                           {row.mp}
                         </span>
                         <span className="font-medium text-white">{row.title}</span>
                       </div>
-                      <div className="ml-5 font-mono text-[10px] text-slate-500">{row.sku}</div>
+                      <div className="ml-5 font-mono text-xs text-slate-500">{row.sku}</div>
                     </td>
                     <td className="px-3 py-2.5 text-right font-mono text-xs text-slate-200">
                       {row.impressions.toLocaleString('ru-RU')}
@@ -55,7 +55,7 @@ export function RnpModule({ rows }: { rows: RnpRow[] }) {
                     <td className="px-3 py-2.5 text-right font-mono">
                       <div className="text-xs font-semibold text-white">{row.ctr}%</div>
                       <div
-                        className={`text-[10px] ${
+                        className={`text-xs ${
                           row.ctrDelta >= 0 ? 'text-emerald-400' : 'text-rose-400'
                         }`}
                       >
@@ -65,7 +65,7 @@ export function RnpModule({ rows }: { rows: RnpRow[] }) {
                     <td className="px-3 py-2.5 text-right font-mono">
                       <div className="text-xs font-semibold text-white">{row.cartConv}%</div>
                       <div
-                        className={`text-[10px] ${
+                        className={`text-xs ${
                           row.cartConvDelta >= 0 ? 'text-emerald-400' : 'text-rose-400'
                         }`}
                       >

@@ -64,7 +64,7 @@ function Hint({ text }: { text: string }) {
   return (
     <span className="group relative inline-flex items-center">
       <HelpCircle className="ml-1 h-3 w-3 text-slate-500 hover:text-sky-400" />
-      <span className="pointer-events-none absolute bottom-full right-0 z-30 mb-1.5 hidden w-52 whitespace-normal rounded-lg border border-slate-700 bg-slate-950 p-2 text-left text-[11px] font-normal leading-snug text-slate-200 shadow-xl group-hover:block">
+      <span className="pointer-events-none absolute bottom-full right-0 z-30 mb-1.5 hidden w-52 whitespace-normal rounded-lg border border-slate-700 bg-slate-950 p-2 text-left text-xs font-normal leading-snug text-slate-200 shadow-xl group-hover:block">
         {text}
       </span>
     </span>
@@ -190,7 +190,7 @@ export function UnitSimulatorSidebar({ activeSku }: { activeSku: UnitSku }) {
       </div>
 
       <div className="mt-auto rounded-lg border border-violet-500/30 bg-violet-950/20 p-2.5 text-xs leading-relaxed text-violet-100">
-        <div className="mb-1 flex items-center gap-1.5 text-[11px] font-bold uppercase text-violet-300">
+        <div className="mb-1 flex items-center gap-1.5 text-xs font-bold uppercase text-violet-300">
           <Sparkles className="h-3.5 w-3.5 text-violet-400" /> Рекомендация ИИ-стратега:
         </div>
         {getAiStrategy()}

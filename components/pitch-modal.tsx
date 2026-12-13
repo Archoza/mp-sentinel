@@ -116,7 +116,7 @@ export function PitchModal({
                 <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-300">
                   <BookOpen className="h-4 w-4" /> Открыть гайд (1 мин)
                 </div>
-                <span className="text-[11px] text-slate-400">
+                <span className="text-xs text-slate-400">
                   4 коротких слайда с разбором кейсов и быстрым переходом
                 </span>
               </button>
@@ -128,7 +128,7 @@ export function PitchModal({
                 <div className="flex items-center gap-1.5 text-xs font-bold text-white">
                   <Terminal className="h-4 w-4 text-sky-400" /> Сразу в меню стенда
                 </div>
-                <span className="text-[11px] text-slate-400">
+                <span className="text-xs text-slate-400">
                   Самостоятельно покликать все 4 вкладки и симуляторы
                 </span>
               </button>
@@ -156,12 +156,12 @@ export function PitchModal({
               </div>
 
               <div className="mt-3 flex items-center justify-between gap-2 rounded-lg bg-slate-950/80 px-3 py-2">
-                <span className="text-[11px] font-semibold text-sky-300">
+                <span className="text-xs font-semibold text-sky-300">
                   {slide.metric}
                 </span>
                 <button
                   onClick={handleTry}
-                  className="flex shrink-0 items-center gap-1 rounded-md bg-emerald-500 px-2.5 py-1.5 text-[11px] font-bold text-slate-950 hover:bg-emerald-400"
+                  className="flex shrink-0 items-center gap-1 rounded-md bg-emerald-500 px-2.5 py-1.5 text-xs font-bold text-slate-950 hover:bg-emerald-400"
                 >
                   <Play className="h-3 w-3 fill-current" />
                   {slide.btnText}

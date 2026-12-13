@@ -9,7 +9,7 @@ function Hint({ text, align = 'right' }: { text: string; align?: 'left' | 'right
     <span className="group relative inline-flex items-center">
       <HelpCircle className="ml-1 h-3.5 w-3.5 text-slate-500 hover:text-sky-400" />
       <span
-        className={`pointer-events-none absolute bottom-full z-30 mb-1.5 hidden w-52 whitespace-normal rounded-lg border border-slate-700 bg-slate-950 p-2 text-left text-[11px] font-normal leading-snug text-slate-200 shadow-xl group-hover:block ${
+        className={`pointer-events-none absolute bottom-full z-30 mb-1.5 hidden w-52 whitespace-normal rounded-lg border border-slate-700 bg-slate-950 p-2 text-left text-xs font-normal leading-snug text-slate-200 shadow-xl group-hover:block ${
           align === 'left' ? 'left-0' : 'right-0'
         }`}
       >
@@ -99,7 +99,7 @@ export function DetectiveModule() {
                     stroke="#34d399"
                     strokeWidth="2"
                   />
-                  <text x={cx} y={height - 5} textAnchor="middle" className="fill-slate-400 font-mono text-[10px]">
+                  <text x={cx} y={height - 5} textAnchor="middle" className="fill-slate-400 font-mono text-[11px]">
                     {d.date}
                   </text>
                 </g>
@@ -110,7 +110,7 @@ export function DetectiveModule() {
 
         <div className="overflow-x-auto rounded-lg border border-slate-800 bg-slate-950/60">
           <table className="w-full min-w-120 text-left text-xs">
-            <thead className="border-b border-slate-800 text-[10px] uppercase text-slate-400">
+            <thead className="border-b border-slate-800 text-xs uppercase text-slate-400">
               <tr>
                 <th className="px-3 py-2 whitespace-nowrap">Метрика / Фактор</th>
                 <th className="px-3 py-2 whitespace-nowrap">Месяц назад</th>

@@ -9,7 +9,7 @@ function MetricHint({ text }: { text: string }) {
   return (
     <span className="group relative inline-flex items-center">
       <HelpCircle className="ml-1 h-3.5 w-3.5 text-slate-500 hover:text-sky-400" />
-      <span className="pointer-events-none absolute bottom-full left-1/2 z-30 mb-1.5 hidden w-56 -translate-x-1/2 rounded-lg border border-slate-700 bg-slate-950 p-2 text-[11px] font-normal leading-snug text-slate-200 shadow-xl group-hover:block">
+      <span className="pointer-events-none absolute bottom-full left-1/2 z-30 mb-1.5 hidden w-56 -translate-x-1/2 rounded-lg border border-slate-700 bg-slate-950 p-2 text-xs font-normal leading-snug text-slate-200 shadow-xl group-hover:block">
         {text}
       </span>
     </span>
@@ -59,7 +59,7 @@ export function RepricerCard({
           <span className="shrink-0 font-mono text-xs text-slate-400">#{sku.nmId}</span>
           <h3 className="truncate text-sm font-semibold text-white">{sku.name}</h3>
           {isRemoved && (
-            <span className="flex shrink-0 items-center gap-1 rounded-md bg-slate-800 px-2 py-0.5 text-[11px] font-semibold text-slate-300 ring-1 ring-slate-600">
+            <span className="flex shrink-0 items-center gap-1 rounded-md bg-slate-800 px-2 py-0.5 text-xs font-semibold text-slate-300 ring-1 ring-slate-600">
               <CheckCircle2 className="h-3 w-3" /> Снят с акции
             </span>
           )}
@@ -80,7 +80,7 @@ export function RepricerCard({
 
       <div className="mt-3 grid grid-cols-2 gap-2.5 rounded-lg bg-slate-950/70 p-3 sm:grid-cols-4">
         <div>
-          <div className="flex items-center text-[11px] text-slate-400">
+          <div className="flex items-center text-xs text-slate-400">
             База / Сбой
             <MetricHint text="Цена до акций и цена при сбое авто-акции маркетплейса." />
           </div>
@@ -90,7 +90,7 @@ export function RepricerCard({
         </div>
 
         <div>
-          <div className="flex items-center text-[11px] text-slate-400">
+          <div className="flex items-center text-xs text-slate-400">
             Целевая цена
             <MetricHint text="Целевая цена витрины, которую удерживает репрайсер." />
           </div>
@@ -100,7 +100,7 @@ export function RepricerCard({
         </div>
 
         <div>
-          <div className="flex items-center text-[11px] text-slate-400">
+          <div className="flex items-center text-xs text-slate-400">
             На витрине
             <MetricHint text="Текущая цена товара на маркетплейсе." />
           </div>
@@ -110,7 +110,7 @@ export function RepricerCard({
         </div>
 
         <div>
-          <div className="flex items-center text-[11px] text-slate-400">
+          <div className="flex items-center text-xs text-slate-400">
             {isSpiked ? 'Убыток при акции' : 'Чистая прибыль'}
             <MetricHint text={`Формула: Цена (${sku.currentPrice}₽) − Себес (${sku.costPrice}₽) − Лог+Ком (${sku.logistics}₽)`} />
           </div>
@@ -136,7 +136,7 @@ export function RepricerCard({
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="flex rounded-lg bg-slate-950 p-0.5 text-[11px] ring-1 ring-slate-800">
+          <div className="flex rounded-lg bg-slate-950 p-0.5 text-xs ring-1 ring-slate-800">
             <button
               onClick={() => onChangeMode(sku.id, 'overprice')}
               className={`rounded-md px-2 py-1 font-medium transition ${

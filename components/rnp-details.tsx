@@ -15,7 +15,7 @@ function MetricHint({ text }: { text: string }) {
   return (
     <span className="group relative inline-flex items-center">
       <HelpCircle className="ml-1 h-3 w-3 text-slate-500 hover:text-sky-400" />
-      <span className="pointer-events-none absolute bottom-full left-1/2 z-30 mb-1.5 hidden w-56 -translate-x-1/2 rounded-lg border border-slate-700 bg-slate-950 p-2 text-[11px] font-normal leading-snug text-slate-200 shadow-xl group-hover:block">
+      <span className="pointer-events-none absolute bottom-full left-1/2 z-30 mb-1.5 hidden w-56 -translate-x-1/2 rounded-lg border border-slate-700 bg-slate-950 p-2 text-xs font-normal leading-snug text-slate-200 shadow-xl group-hover:block">
         {text}
       </span>
     </span>
@@ -36,56 +36,56 @@ export function RnpCalculationBar({ row }: { row: RnpRow }) {
           <Calculator className="h-4 w-4" />
           <span>Детализация расчётов: {row.title} ({row.sku})</span>
         </div>
-        <span className="text-[11px] text-slate-400">
+        <span className="text-xs text-slate-400">
           База ИИ-триггеров (7 дн. vs пред. 7 дн.)
         </span>
       </div>
 
       <div className="grid grid-cols-2 gap-2.5 text-xs sm:grid-cols-4">
         <div className="rounded-lg bg-slate-950/70 p-2.5">
-          <div className="flex items-center text-[11px] text-slate-400">
+          <div className="flex items-center text-xs text-slate-400">
             <span>1. Клики</span>
             <MetricHint text="Формула: Показы × CTR. Показывает, сколько покупателей перешли в карточку из поиска." />
           </div>
           <div className="mt-0.5 font-mono text-sm font-bold text-white">{clicks}</div>
-          <div className="text-[10px] text-slate-500">
+          <div className="text-xs text-slate-500">
             CTR: {prevCtr}% → {row.ctr}%
           </div>
         </div>
 
         <div className="rounded-lg bg-slate-950/70 p-2.5">
-          <div className="flex items-center text-[11px] text-slate-400">
+          <div className="flex items-center text-xs text-slate-400">
             <span>2. Корзины</span>
             <MetricHint text="Формула: Клики × CR1 (конверсия в корзину). Отражает привлекательность цены, фото и сроков доставки." />
           </div>
           <div className="mt-0.5 font-mono text-sm font-bold text-white">{carts}</div>
-          <div className="text-[10px] text-slate-500">
+          <div className="text-xs text-slate-500">
             CR1: {prevCart}% → {row.cartConv}%
           </div>
         </div>
 
         <div className="rounded-lg bg-slate-950/70 p-2.5">
-          <div className="flex items-center text-[11px] text-slate-400">
+          <div className="flex items-center text-xs text-slate-400">
             <span>3. Выкупы</span>
             <MetricHint text="Формула: Заказы × Процент выкупа. Сколько товара реально забрали в ПВЗ без возвратов." />
           </div>
           <div className="mt-0.5 font-mono text-sm font-bold text-emerald-400">
             {buyouts} шт ({row.buyoutPct}%)
           </div>
-          <div className="text-[10px] text-slate-500">
+          <div className="text-xs text-slate-500">
             Отказов: {row.orders - buyouts} шт
           </div>
         </div>
 
         <div className="rounded-lg bg-slate-950/70 p-2.5">
-          <div className="flex items-center text-[11px] text-slate-400">
+          <div className="flex items-center text-xs text-slate-400">
             <span>4. Маржа на выкуп</span>
             <MetricHint text="Формула: Чистая прибыль / Выкупы. Показывает реальный заработок с одной выкупленной единицы." />
           </div>
           <div className="mt-0.5 font-mono text-sm font-bold text-sky-400">
             ~{Math.round(row.profitRub / Math.max(1, buyouts))} ₽/шт
           </div>
-          <div className="flex items-center text-[10px] text-slate-500">
+          <div className="flex items-center text-xs text-slate-500">
             <span>Порог ИИ: ±15%</span>
             <MetricHint text="Если любая метрика воронки отклоняется от нормы за 7 дней сильнее чем на 15%, ИИ-агент автоматически формирует сигнал тревоги." />
           </div>
@@ -126,7 +126,7 @@ export function RnpAiSidebar({ row }: { row: RnpRow }) {
           </div>
 
           <div className="rounded-lg border border-slate-800 bg-slate-950/50 p-3">
-            <div className="text-[11px] font-semibold uppercase text-slate-500">
+            <div className="text-xs font-semibold uppercase text-slate-500">
               Факторный диагноз:
             </div>
             <p className="mt-1 text-xs leading-relaxed text-slate-200">
@@ -135,7 +135,7 @@ export function RnpAiSidebar({ row }: { row: RnpRow }) {
           </div>
 
           <div className="rounded-lg border border-emerald-500/30 bg-emerald-950/15 p-3">
-            <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase text-emerald-400">
+            <div className="flex items-center gap-1.5 text-xs font-semibold uppercase text-emerald-400">
               <CheckCircle2 className="h-3.5 w-3.5" /> План действий:
             </div>
             <p className="mt-1 text-xs leading-relaxed text-emerald-100">
