@@ -97,16 +97,13 @@ export function PitchModal({
         left: 0,
         right: 0,
         bottom: 0,
-        inset: 0,
         zIndex: 99999,
         backgroundColor: 'rgba(0, 0, 0, 0.88)',
-        WebkitOverflowScrolling: 'touch',   
         display: 'flex',
-        alignItems: 'flex-start',
+        alignItems: 'center',
         justifyContent: 'center',
         padding: '12px',
         overflowY: 'auto',
-        touchAction: 'manipulation',
       }}
     >
       <div
