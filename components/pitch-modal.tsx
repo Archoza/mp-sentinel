@@ -73,10 +73,9 @@ export function PitchModal({
 
   useEffect(() => {
     if (!open) return;
-    const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = '';
     };
   }, [open]);
 
@@ -92,21 +91,35 @@ export function PitchModal({
 
   return (
     <div
-      role="dialog"
-      aria-modal="true"
-      className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/85 p-3"
+      style={{
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
+        zIndex: 99999,
+        backgroundColor: 'rgba(0, 0, 0, 0.88)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '12px',
+        overflowY: 'auto',
+      }}
     >
-      <div className="relative z-[101] my-auto w-full max-w-lg overflow-hidden rounded-xl border border-slate-700/80 bg-slate-900 shadow-2xl">
-        <div className="flex items-center justify-between border-b border-slate-800 bg-slate-950/70 px-4 py-2.5">
+      <div
+        style={{ position: 'relative', zIndex: 100000 }}
+        className="w-full max-w-lg overflow-hidden rounded-xl border border-slate-700 bg-slate-900 shadow-2xl"
+      >
+        <div className="flex items-center justify-between border-b border-slate-800 bg-slate-950 px-4 py-3">
           <span className="text-xs font-semibold text-slate-300">
             {started ? `${slide.badge} (${step + 1}/${SLIDES.length})` : 'MP Sentinel • Обзор системы'}
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="touch-manipulation rounded p-1.5 text-slate-400 active:bg-slate-700 hover:bg-slate-800 hover:text-white"
+            className="rounded-lg p-1.5 text-slate-400 active:bg-slate-700 hover:bg-slate-800 hover:text-white"
           >
-            <X className="h-4 w-4" />
+            <X className="h-5 w-5" />
           </button>
         </div>
 
@@ -119,14 +132,14 @@ export function PitchModal({
               Прототип собран на реальных схемах WB Open API и Ozon Seller API под 4 ключевые задачи: защита маржи в акциях, Авто-РНП, анализ конкурентов и ИИ-стратегия масштабирования.
             </p>
 
-            <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <button
                 type="button"
                 onClick={() => {
                   setStep(0);
                   setStarted(true);
                 }}
-                className="flex touch-manipulation flex-col items-start gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-950/20 p-3 text-left transition active:bg-emerald-950/50 hover:bg-emerald-950/40"
+                className="flex flex-col items-start gap-1.5 rounded-xl border border-emerald-500/50 bg-emerald-950/30 p-3.5 text-left active:bg-emerald-900/50 hover:bg-emerald-950/40"
               >
                 <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-300">
                   <BookOpen className="h-4 w-4" /> Открыть гайд (1 мин)
@@ -139,7 +152,7 @@ export function PitchModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="flex touch-manipulation flex-col items-start gap-1.5 rounded-xl border border-slate-700 bg-slate-800/50 p-3 text-left transition active:bg-slate-700 hover:bg-slate-800"
+                className="flex flex-col items-start gap-1.5 rounded-xl border border-slate-700 bg-slate-800/70 p-3.5 text-left active:bg-slate-700 hover:bg-slate-800"
               >
                 <div className="flex items-center gap-1.5 text-xs font-bold text-white">
                   <Terminal className="h-4 w-4 text-sky-400" /> Сразу в меню стенда
@@ -171,14 +184,14 @@ export function PitchModal({
                 </div>
               </div>
 
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2.5 rounded-lg bg-slate-950/80 px-3.5 py-2.5">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2.5 rounded-lg bg-slate-950 px-3.5 py-2.5">
                 <span className="text-xs font-semibold text-sky-300">
                   {slide.metric}
                 </span>
                 <button
                   type="button"
                   onClick={handleTry}
-                  className="flex shrink-0 touch-manipulation items-center gap-1.5 rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-bold text-slate-950 active:bg-emerald-300 hover:bg-emerald-400"
+                  className="flex shrink-0 items-center gap-1.5 rounded-lg bg-emerald-500 px-3 py-2 text-xs font-bold text-slate-950 active:bg-emerald-300 hover:bg-emerald-400"
                 >
                   <Play className="h-3.5 w-3.5 fill-current" />
                   {slide.btnText}
@@ -186,11 +199,11 @@ export function PitchModal({
               </div>
             </div>
 
-            <div className="flex items-center justify-between border-t border-slate-800 bg-slate-950/60 px-4 py-2.5">
+            <div className="flex items-center justify-between border-t border-slate-800 bg-slate-950 px-4 py-2.5">
               <button
                 type="button"
                 onClick={() => (step === 0 ? setStarted(false) : setStep((s) => s - 1))}
-                className="flex touch-manipulation items-center gap-1 py-1 text-xs text-slate-400 hover:text-white"
+                className="flex items-center gap-1 py-1 text-xs text-slate-400 hover:text-white"
               >
                 <ArrowLeft className="h-3.5 w-3.5" /> {step === 0 ? 'В начало' : 'Назад'}
               </button>
@@ -201,7 +214,7 @@ export function PitchModal({
                     type="button"
                     key={i}
                     onClick={() => setStep(i)}
-                    className={`h-2 touch-manipulation rounded-full transition-all ${
+                    className={`h-2 rounded-full transition-all ${
                       i === step ? 'w-5 bg-emerald-400' : 'w-2 bg-slate-700'
                     }`}
                   />
@@ -212,7 +225,7 @@ export function PitchModal({
                 <button
                   type="button"
                   onClick={() => setStep((s) => s + 1)}
-                  className="flex touch-manipulation items-center gap-1 rounded-md bg-slate-800 px-3 py-1.5 text-xs font-medium text-white active:bg-slate-600 hover:bg-slate-700"
+                  className="flex items-center gap-1 rounded-md bg-slate-800 px-3 py-1.5 text-xs font-medium text-white active:bg-slate-600 hover:bg-slate-700"
                 >
                   Далее <ArrowRight className="h-3.5 w-3.5" />
                 </button>
@@ -220,7 +233,7 @@ export function PitchModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="touch-manipulation rounded-md bg-emerald-500/20 px-3 py-1.5 text-xs font-medium text-emerald-300"
+                  className="rounded-md bg-emerald-500/20 px-3 py-1.5 text-xs font-medium text-emerald-300"
                 >
                   Готово
                 </button>
